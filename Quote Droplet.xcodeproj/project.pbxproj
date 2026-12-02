@@ -20,7 +20,33 @@
 		DC9573592BAE70A9000A3645 /* QuotesBackup.json in Resources */ = {isa = PBXBuildFile; fileRef = DC9573582BAE70A9000A3645 /* QuotesBackup.json */; };
 		DCDA98FD2A649600006DDA7D /* ApplicationMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCDA98FC2A649600006DDA7D /* ApplicationMenu.swift */; };
 		DCEFC8A22C59F0F500EBE403 /* AuthorHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCEFC8A12C59F0F500EBE403 /* AuthorHelper.swift */; };
+		DE0D1A022E00000000ABCDEF /* QuoteDropletWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0D1A012E00000000ABCDEF /* QuoteDropletWidget.swift */; };
+		DE0D1A062E00000000ABCDEF /* QuoteDropletWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DE0D1A052E00000000ABCDEF /* QuoteDropletWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		DE0D1A0D2E00000000ABCDEF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DC60144D29DE66C200A950F6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DE0D1A082E00000000ABCDEF;
+			remoteInfo = QuoteDropletWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		DE0D1A0C2E00000000ABCDEF /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				DE0D1A062E00000000ABCDEF /* QuoteDropletWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		DC00E4E42C59EB570005B700 /* NotificationScheduler.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NotificationScheduler.swift; sourceTree = "<group>"; };
@@ -39,10 +65,21 @@
 		DCB420C82A64A14400306D38 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		DCDA98FC2A649600006DDA7D /* ApplicationMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationMenu.swift; sourceTree = "<group>"; };
 		DCEFC8A12C59F0F500EBE403 /* AuthorHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthorHelper.swift; sourceTree = "<group>"; };
+		DE0D1A012E00000000ABCDEF /* QuoteDropletWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteDropletWidget.swift; sourceTree = "<group>"; };
+		DE0D1A032E00000000ABCDEF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		DE0D1A042E00000000ABCDEF /* QuoteDropletWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = QuoteDropletWidget.entitlements; sourceTree = "<group>"; };
+		DE0D1A052E00000000ABCDEF /* QuoteDropletWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = QuoteDropletWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		DC60145229DE66C200A950F6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DE0D1A0A2E00000000ABCDEF /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -56,6 +93,7 @@
 			isa = PBXGroup;
 			children = (
 				DC60145729DE66C200A950F6 /* Quote-Droplet */,
+				DE0D1A072E00000000ABCDEF /* Quote-Droplet-Widget */,
 				DC60145629DE66C200A950F6 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -64,6 +102,7 @@
 			isa = PBXGroup;
 			children = (
 				DC60145529DE66C200A950F6 /* Quote Droplet.app */,
+				DE0D1A052E00000000ABCDEF /* QuoteDropletWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -106,6 +145,16 @@
 			path = "New-Quote-Retrieval";
 			sourceTree = "<group>";
 		};
+		DE0D1A072E00000000ABCDEF /* Quote-Droplet-Widget */ = {
+			isa = PBXGroup;
+			children = (
+				DE0D1A012E00000000ABCDEF /* QuoteDropletWidget.swift */,
+				DE0D1A032E00000000ABCDEF /* Info.plist */,
+				DE0D1A042E00000000ABCDEF /* QuoteDropletWidget.entitlements */,
+			);
+			path = "Quote-Droplet-Widget";
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -116,10 +165,12 @@
 				DC60145129DE66C200A950F6 /* Sources */,
 				DC60145229DE66C200A950F6 /* Frameworks */,
 				DC60145329DE66C200A950F6 /* Resources */,
+				DE0D1A0C2E00000000ABCDEF /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				DE0D1A0E2E00000000ABCDEF /* PBXTargetDependency */,
 			);
 			name = "Quote Droplet";
 			packageProductDependencies = (
@@ -127,6 +178,25 @@
 			productName = "Quote-Droplet";
 			productReference = DC60145529DE66C200A950F6 /* Quote Droplet.app */;
 			productType = "com.apple.product-type.application";
+		};
+		DE0D1A082E00000000ABCDEF /* QuoteDropletWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DE0D1A0F2E00000000ABCDEF /* Build configuration list for PBXNativeTarget "QuoteDropletWidget" */;
+			buildPhases = (
+				DE0D1A092E00000000ABCDEF /* Sources */,
+				DE0D1A0A2E00000000ABCDEF /* Frameworks */,
+				DE0D1A0B2E00000000ABCDEF /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = QuoteDropletWidget;
+			packageProductDependencies = (
+			);
+			productName = QuoteDropletWidget;
+			productReference = DE0D1A052E00000000ABCDEF /* QuoteDropletWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -140,6 +210,9 @@
 				TargetAttributes = {
 					DC60145429DE66C200A950F6 = {
 						CreatedOnToolsVersion = 14.3;
+					};
+					DE0D1A082E00000000ABCDEF = {
+						CreatedOnToolsVersion = 26.0;
 					};
 				};
 			};
@@ -159,6 +232,7 @@
 			projectRoot = "";
 			targets = (
 				DC60145429DE66C200A950F6 /* Quote Droplet */,
+				DE0D1A082E00000000ABCDEF /* QuoteDropletWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -171,6 +245,13 @@
 				DC60146029DE66C400A950F6 /* Preview Assets.xcassets in Resources */,
 				DC60145D29DE66C400A950F6 /* Assets.xcassets in Resources */,
 				DC9573592BAE70A9000A3645 /* QuotesBackup.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DE0D1A0B2E00000000ABCDEF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -194,7 +275,23 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		DE0D1A092E00000000ABCDEF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DE0D1A022E00000000ABCDEF /* QuoteDropletWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DE0D1A0E2E00000000ABCDEF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DE0D1A082E00000000ABCDEF /* QuoteDropletWidget */;
+			targetProxy = DE0D1A0D2E00000000ABCDEF /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		DC60146229DE66C400A950F6 /* Debug */ = {
@@ -251,7 +348,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				MARKETING_VERSION = 6.1;
+				MARKETING_VERSION = 6.3;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -310,7 +407,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				MARKETING_VERSION = 6.1;
+				MARKETING_VERSION = 6.3;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
@@ -329,7 +426,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Quote-Droplet/Quote_Droplet.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"Quote-Droplet/Preview Content\"";
 				DEVELOPMENT_TEAM = GUW483PXY6;
@@ -346,7 +443,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				MARKETING_VERSION = 6.1;
+				MARKETING_VERSION = 6.3;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.Daggerpov.Quote-Droplet";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -363,7 +460,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Quote-Droplet/Quote_Droplet.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"Quote-Droplet/Preview Content\"";
 				DEVELOPMENT_TEAM = GUW483PXY6;
@@ -380,9 +477,65 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				MARKETING_VERSION = 6.1;
+				MARKETING_VERSION = 6.3;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.Daggerpov.Quote-Droplet";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		DE0D1A102E00000000ABCDEF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Quote-Droplet-Widget/QuoteDropletWidget.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 11;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = GUW483PXY6;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Quote-Droplet-Widget/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Quote Droplet";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 6.3;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.Daggerpov.Quote-Droplet.MacWidget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		DE0D1A112E00000000ABCDEF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Quote-Droplet-Widget/QuoteDropletWidget.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 11;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = GUW483PXY6;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Quote-Droplet-Widget/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Quote Droplet";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 6.3;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.Daggerpov.Quote-Droplet.MacWidget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 			};
@@ -405,6 +558,15 @@
 			buildConfigurations = (
 				DC60146529DE66C400A950F6 /* Debug */,
 				DC60146629DE66C400A950F6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DE0D1A0F2E00000000ABCDEF /* Build configuration list for PBXNativeTarget "QuoteDropletWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DE0D1A102E00000000ABCDEF /* Debug */,
+				DE0D1A112E00000000ABCDEF /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
