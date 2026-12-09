@@ -112,6 +112,14 @@ class ApplicationMenu: NSObject {
         aboutMenuItem.target = self
         aboutMenuItem.image = NSImage(systemSymbolName: "info.circle", accessibilityDescription: nil)
         menu.addItem(aboutMenuItem)
+
+        let developerMenuItem = NSMenuItem(title: "About the Developer",
+                                           action: #selector(openLink),
+                                           keyEquivalent: "")
+        developerMenuItem.target = self
+        developerMenuItem.image = NSImage(systemSymbolName: "person.crop.circle", accessibilityDescription: nil)
+        developerMenuItem.representedObject = "https://danielagapov.com"
+        menu.addItem(developerMenuItem)
         menu.addItem(NSMenuItem.separator())
 
         let quitMenuItem = NSMenuItem(title: "Quit",
