@@ -220,14 +220,58 @@ struct QuoteView: View {
                 Text("Daily at")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundColor(palette.text.opacity(0.75))
-                DatePicker("", selection: $notificationTime, displayedComponents: .hourAndMinute)
-                    .datePickerStyle(.stepperField)
-                    .labelsHidden()
-                    .focused($focusedField, equals: true)
-                    .fixedSize()
+                timeMenu
             }
             .help("Time of your daily quote notification")
         }
+    }
+
+    /// One click opens a list of times (every 15 minutes, grouped by part of day).
+    private var timeMenu: some View {
+        let cal = Calendar.current
+        let current = cal.component(.hour, from: notificationTime) * 60 + cal.component(.minute, from: notificationTime)
+        let groups: [(String, Range<Int>)] = [("Morning", 5..<12), ("Afternoon", 12..<17), ("Evening", 17..<22), ("Night", 22..<24), ("Early hours", 0..<5)]
+        return Menu {
+            ForEach(groups, id: \.0) { group in
+                Section(group.0) {
+                    ForEach(Array(group.1), id: \.self) { hour in
+                        Menu(Self.label(hour * 60)) {
+                            ForEach([0, 15, 30, 45], id: \.self) { m in
+                                let minutes = hour * 60 + m
+                                Button {
+                                    setTime(minutes)
+                                } label: {
+                                    if minutes == current {
+                                        Label(Self.label(minutes), systemImage: "checkmark")
+                                    } else {
+                                        Text(Self.label(minutes))
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } label: {
+            Text(Self.label(current))
+                .font(.system(size: 13, weight: .semibold).monospacedDigit())
+        }
+        .menuStyle(.borderlessButton)
+        .fixedSize()
+        .focused($focusedField, equals: true)
+    }
+
+    private func setTime(_ minutes: Int) {
+        let cal = Calendar.current
+        if let d = cal.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: Date()) {
+            notificationTime = d
+        }
+    }
+
+    private static func label(_ minutes: Int) -> String {
+        let h = minutes / 60, m = minutes % 60
+        let h12 = h % 12 == 0 ? 12 : h % 12
+        return String(format: "%d:%02d %@", h12, m, h < 12 ? "AM" : "PM")
     }
 
     private func iconButton(_ systemName: String, help: String, action: @escaping () -> Void) -> some View {
