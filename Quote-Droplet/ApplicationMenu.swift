@@ -7,6 +7,7 @@
 
 import Foundation
 import SwiftUI
+import ServiceManagement
 
 class ApplicationMenu: NSObject {
     let menu = NSMenu()
@@ -91,6 +92,18 @@ class ApplicationMenu: NSObject {
         landingMenuItem.representedObject = "https://quote-droplet-landing.vercel.app/"
         menu.addItem(landingMenuItem)
         
+		// MARK - open at login
+
+        if #available(macOS 13.0, *) {
+            let loginMenuItem = NSMenuItem(title: "Open at Login",
+                                           action: #selector(toggleOpenAtLogin),
+                                           keyEquivalent: "")
+            loginMenuItem.target = self
+            loginMenuItem.image = NSImage(systemSymbolName: "power.circle", accessibilityDescription: nil)
+            loginMenuItem.state = SMAppService.mainApp.status == .enabled ? .on : .off
+            menu.addItem(loginMenuItem)
+        }
+
 		// MARK - about
 
         let aboutMenuItem = NSMenuItem(title: "About Quote Droplet",
@@ -117,14 +130,43 @@ class ApplicationMenu: NSObject {
         aboutPanel.informativeText = """
         Version \(versionNumber)
         
-        If you want this app to automatically stay open, you can navigate to your System Settings -> General -> Login Items -> Click the "+" -> find Quote Droplet in your applications.
-        
-        Be sure to also install Quote Droplet on your iPhone or iPad from the App Store, as it comes with convenient widgets and notifications.
+        \(loginInstructions)Be sure to also install Quote Droplet on your iPhone or iPad from the App Store, as it comes with convenient widgets and notifications.
         
         Once you install it on your iPhone or iPad, you can also add it as a widget for your Mac—by pressing the date button on the top right of your screen -> "Edit Widgets"
         """
         aboutPanel.addButton(withTitle: "OK")
+        if #available(macOS 13.0, *) {
+            aboutPanel.showsSuppressionButton = true
+            aboutPanel.suppressionButton?.title = "Open Quote Droplet at login"
+            aboutPanel.suppressionButton?.state = SMAppService.mainApp.status == .enabled ? .on : .off
+        }
         aboutPanel.runModal()
+        if #available(macOS 13.0, *), let box = aboutPanel.suppressionButton {
+            setOpenAtLogin(box.state == .on)
+        }
+    }
+
+    private var loginInstructions: String {
+        if #available(macOS 13.0, *) { return "" }
+        return "If you want this app to automatically stay open, you can navigate to your System Settings -> General -> Login Items -> Click the \"+\" -> find Quote Droplet in your applications.\n\n"
+    }
+
+    @available(macOS 13.0, *)
+    @objc func toggleOpenAtLogin(sender: NSMenuItem) {
+        setOpenAtLogin(SMAppService.mainApp.status != .enabled)
+    }
+
+    @available(macOS 13.0, *)
+    private func setOpenAtLogin(_ on: Bool) {
+        let service = SMAppService.mainApp
+        do {
+            if on, service.status != .enabled { try service.register() }
+            if !on, service.status == .enabled { try service.unregister() }
+        } catch {
+            print("Open at login failed: \(error.localizedDescription)")
+        }
+        if service.status == .requiresApproval { SMAppService.openSystemSettingsLoginItems() }
+        menu.item(withTitle: "Open at Login")?.state = service.status == .enabled ? .on : .off
     }
     
     @objc func openLink(sender: NSMenuItem) {
